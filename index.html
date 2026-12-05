@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Web · HelloTec × MotorLand</title>
+    <meta name="description" content="Una sucursal digital que atrae clientes todos los días. Sitio web con catálogo online para MotorLand.">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Georgia' font-weight='bold' fill='%23b45309'>H</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg: #faf7f0;
+            --bg-deep: #f2ecde;
+            --bg-paper: #f5f1e8;
+            --bg-white: #fefdfb;
+            --ink: #1a1612;
+            --ink-soft: #3d372f;
+            --muted: #6b6258;
+            --muted-light: #a89e8f;
+            --black: #0a0907;
+            --yellow: #f5b800;
+            --yellow-dark: #a67c00;
+            --amber: #b45309;
+            
+            --border: #e8e1d2;
+            --border-strong: #d4cdc0;
+            
+            --font-editorial: 'Newsreader', Georgia, serif;
+            --font-magazine: 'Fraunces', Georgia, serif;
+            --font-sans: 'Inter', system-ui, sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--bg-paper);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        ::selection { background: var(--yellow); color: var(--black); }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        #progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--amber), var(--yellow));
+            width: 0%;
+            z-index: 10000;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 12px rgba(245, 184, 0, 0.5);
+        }
+
+        header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(254, 253, 251, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(26,22,18,0.06);
+        }
+        header.on-dark {
+            background: rgba(10, 9, 7, 0.85);
+            border-bottom: 1px solid rgba(245, 184, 0, 0.15);
+        }
+        header.on-dark .logo { color: var(--bg-paper); }
+        header.on-dark .header-meta { color: var(--muted-light); }
+
+        .logo {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 22px;
+            color: var(--ink);
+            letter-spacing: -0.04em;
+            text-decoration: none;
+            transition: color 0.5s;
+        }
+        .header-meta {
+            font-family: var(--font-magazine);
+            font-style: italic;
+            font-size: 13px;
+            color: var(--muted);
+            transition: color 0.5s;
+        }
+        @media (max-width: 600px) { .header-meta { display: none; } }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 6%;
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+            transition: background 0.5s;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+
+        /* ========================================= */
+        /* PORTADA BLANCA ELEGANTE */
+        /* ========================================= */
+        .cover-white {
+            min-height: 100vh;
+            background: var(--bg-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Figuras geométricas de fondo */
+        .cover-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .shape {
+            position: absolute;
+            will-change: transform;
+        }
+        .shape-1 {
+            width: 480px; height: 480px;
+            border-radius: 50%;
+            border: 1px solid rgba(180, 83, 9, 0.18);
+            top: -120px; right: -120px;
+            animation: shape-float-1 30s ease-in-out infinite;
+        }
+        .shape-2 {
+            width: 320px; height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 184, 0, 0.12), transparent 70%);
+            bottom: -100px; left: -80px;
+            animation: shape-float-2 24s ease-in-out infinite;
+        }
+        .shape-3 {
+            width: 180px; height: 180px;
+            border: 1px solid rgba(26, 22, 18, 0.08);
+            transform: rotate(45deg);
+            top: 18%; left: 8%;
+            animation: shape-rotate 40s linear infinite;
+        }
+        .shape-4 {
+            width: 280px; height: 280px;
+            border-radius: 50%;
+            border: 1px dashed rgba(180, 83, 9, 0.25);
+            bottom: 12%; right: 6%;
+            animation: shape-rotate 50s linear infinite reverse;
+        }
+        .shape-5 {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--yellow);
+            opacity: 0.9;
+            top: 62%; left: 12%;
+            animation: shape-float-3 8s ease-in-out infinite;
+            box-shadow: 0 8px 30px rgba(245, 184, 0, 0.35);
+        }
+        .shape-6 {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--amber);
+            top: 28%; right: 22%;
+            animation: shape-float-4 6s ease-in-out infinite;
+        }
+        .shape-7 {
+            width: 1px; height: 240px;
+            background: linear-gradient(to bottom, transparent, rgba(26, 22, 18, 0.15), transparent);
+            top: 30%; left: 30%;
+            transform: rotate(15deg);
+            animation: shape-float-5 18s ease-in-out infinite;
+        }
+        .shape-8 {
+            width: 140px; height: 140px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: linear-gradient(135deg, rgba(180, 83, 9, 0.06), rgba(245, 184, 0, 0.1));
+            top: 48%; right: 18%;
+            animation: shape-morph 20s ease-in-out infinite;
+        }
+
+        @keyframes shape-float-1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, 50px) scale(1.08); }
+        }
+        @keyframes shape-float-2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -40px) scale(1.15); }
+        }
+        @keyframes shape-float-3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -30px); }
+        }
+        @keyframes shape-float-4 {
+            0%, 100% { transform: translate(0, 0); opacity: 0.6; }
+            50% { transform: translate(-10px, 15px); opacity: 1; }
+        }
+        @keyframes shape-float-5 {
+            0%, 100% { transform: rotate(15deg) translateX(0); }
+            50% { transform: rotate(20deg) translateX(20px); }
+        }
+        @keyframes shape-rotate {
+            0% { transform: rotate(45deg); }
+            100% { transform: rotate(405deg); }
+        }
+        @keyframes shape-morph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg); }
+            50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; transform: rotate(20deg); }
+        }
+
+        .cover-white .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .cover-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 0 40px;
+        }
+
+        .cover-kicker {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 32px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cover-kicker::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--amber);
+        }
+
+        .cover-center h1 {
+            font-family: var(--font-magazine);
+            font-weight: 300;
+            font-size: clamp(52px, 9vw, 128px);
+            line-height: 0.92;
+            letter-spacing: -0.045em;
+            color: var(--ink);
+            margin-bottom: 36px;
+            max-width: 1000px;
+        }
+        .cover-center h1 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--amber);
+        }
+        .cover-center h1 .bold {
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .cover-center .cover-sub {
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: clamp(17px, 2.2vw, 22px);
+            line-height: 1.5;
+            color: var(--ink-soft);
+            max-width: 620px;
+            margin-bottom: 0;
+        }
+
+        .cover-bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 2;
+        }
+
+        .cover-client-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .cover-client-name {
+            font-family: var(--font-magazine);
+            font-weight: 600;
+            font-size: 32px;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+
+        .cover-year {
+            font-family: var(--font-magazine);
+            font-style: italic;
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 700px) {
+            .shape-3, .shape-7 { display: none; }
+            .cover-center h1 { font-size: clamp(44px, 11vw, 72px); }
+        }
+
+        /* ========================================= */
+        /* SECTION HEADERS */
+        /* ========================================= */
+        .section-label {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-label::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--amber);
+        }
+        .on-dark-section .section-label { color: var(--yellow); }
+        .on-dark-section .section-label::before { background: var(--yellow); }
+
+        h2.section-title {
+            font-family: var(--font-magazine);
+            font-weight: 300;
+            font-size: clamp(40px, 6vw, 68px);
+            line-height: 1;
+            letter-spacing: -0.035em;
+            color: var(--ink);
+            margin-bottom: 32px;
+        }
+        h2.section-title em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--amber);
+        }
+        .on-dark-section h2.section-title { color: var(--bg-paper); }
+        .on-dark-section h2.section-title em { color: var(--yellow); }
+
+        h3.subsection {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin: 48px 0 16px;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.75;
+            color: var(--ink-soft);
+            margin-bottom: 18px;
+            max-width: 680px;
+            font-weight: 400;
+        }
+        p strong { color: var(--ink); font-weight: 700; }
+
+        .lead {
+            font-family: var(--font-sans);
+            font-weight: 500;
+            font-size: clamp(19px, 2.2vw, 24px);
+            line-height: 1.5;
+            color: var(--ink-soft);
+            max-width: 720px;
+            letter-spacing: -0.01em;
+            margin-bottom: 40px;
+        }
+
+        /* ========================================= */
+        /* 01 · PROBLEMA */
+        /* ========================================= */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 48px;
+        }
+        @media (min-width: 768px) {
+            .problem-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .problem-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 28px;
+            transition: all 0.4s;
+            position: relative;
+        }
+        .problem-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -20px rgba(180, 83, 9, 0.2);
+            border-color: var(--amber);
+        }
+        .problem-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(180, 83, 9, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--amber);
+            margin-bottom: 18px;
+        }
+        .problem-card h4 {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .problem-card p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+        .problem-card p strong { color: var(--ink); font-weight: 700; }
+
+        .problem-conclusion {
+            margin-top: 48px;
+            padding: 32px;
+            background: var(--black);
+            border-radius: 16px;
+            border-left: 4px solid var(--amber);
+        }
+        .problem-conclusion p {
+            font-family: var(--font-editorial);
+            font-style: italic;
+            font-size: clamp(20px, 2.2vw, 26px);
+            line-height: 1.4;
+            color: var(--bg-paper);
+            margin: 0;
+            max-width: 100%;
+        }
+        .problem-conclusion p strong { color: var(--yellow); font-style: normal; font-weight: 700; }
+
+        /* ========================================= */
+        /* 02 · OFERTA */
+        /* ========================================= */
+        .offer-section {
+            background: var(--bg-white);
+        }
+
+        /* Bloque de venta fuerte al inicio de la oferta */
+        .sales-pitch {
+            background: linear-gradient(135deg, #1a1612 0%, #2a1f15 100%);
+            border-radius: 24px;
+            padding: 64px 56px;
+            margin: 48px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .sales-pitch::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(245, 184, 0, 0.22), transparent 70%);
+            pointer-events: none;
+        }
+        .sales-pitch::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; left: -10%;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(180, 83, 9, 0.18), transparent 70%);
+            pointer-events: none;
+        }
+        .sales-pitch-inner {
+            position: relative;
+            z-index: 2;
+        }
+        .sales-pitch-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .sales-pitch-kicker::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--yellow);
+        }
+        .sales-pitch h3 {
+            font-family: var(--font-magazine);
+            font-weight: 300;
+            font-size: clamp(32px, 4.5vw, 52px);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--bg-paper);
+            margin-bottom: 28px;
+            max-width: 760px;
+        }
+        .sales-pitch h3 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--yellow);
+        }
+        .sales-pitch h3 strong {
+            font-weight: 600;
+            font-style: normal;
+            color: var(--bg-paper);
+        }
+        .sales-pitch p {
+            color: #c5c9d4;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 680px;
+            margin-bottom: 16px;
+        }
+        .sales-pitch p strong { color: var(--bg-paper); font-weight: 600; }
+        .sales-pitch-pillars {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 36px;
+            padding-top: 36px;
+            border-top: 1px solid rgba(245, 184, 0, 0.2);
+        }
+        @media (min-width: 700px) {
+            .sales-pitch-pillars { grid-template-columns: repeat(3, 1fr); }
+        }
+        .sales-pillar {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .sales-pillar-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(245, 184, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--yellow);
+            flex-shrink: 0;
+        }
+        .sales-pillar-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #c5c9d4;
+        }
+        .sales-pillar-text strong {
+            display: block;
+            color: var(--bg-paper);
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .sales-pitch { padding: 40px 28px; }
+        }
+
+        .offer-table {
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 32px 0;
+            border: 1px solid var(--border);
+        }
+        .offer-row {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 0;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+        .offer-row:last-child { border-bottom: none; }
+        .offer-row:hover { background: var(--bg-deep); }
+        .offer-num {
+            padding: 24px 20px;
+            font-family: var(--font-magazine);
+            font-style: italic;
+            font-weight: 400;
+            font-size: 20px;
+            color: var(--amber);
+            border-right: 1px solid var(--border);
+            text-align: center;
+            line-height: 1.2;
+        }
+        .offer-content {
+            padding: 24px 28px;
+        }
+        .offer-content h4 {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--ink);
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+            line-height: 1.35;
+        }
+        .offer-content p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+        .offer-content p strong { color: var(--ink); font-weight: 700; }
+
+        .out-of-scope {
+            margin-top: 48px;
+            padding: 32px;
+            background: var(--bg-deep);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .out-of-scope h4 {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--ink);
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+        .out-of-scope ul {
+            list-style: none;
+            padding: 0;
+        }
+        .out-of-scope li {
+            font-size: 15px;
+            color: var(--ink-soft);
+            padding: 8px 0 8px 24px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .out-of-scope li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--muted-light);
+        }
+
+        /* ========================================= */
+        /* 03 · POR QUÉ NOSOTROS */
+        /* ========================================= */
+        .why-section {
+            background: var(--black);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .why-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(245, 184, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245, 184, 0, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        .why-section h2 {
+            font-family: var(--font-magazine);
+            font-weight: 300;
+            font-size: clamp(40px, 5.5vw, 64px);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--bg-paper);
+            margin-bottom: 32px;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+        .why-section h2 em { font-style: italic; color: var(--yellow); }
+        .why-section p {
+            color: #a3a3a3;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 720px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .why-section p strong { color: var(--bg-paper); font-weight: 600; }
+
+        .why-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 48px;
+            position: relative;
+            z-index: 2;
+        }
+        .why-item {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 20px;
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(245, 184, 0, 0.12);
+            transition: all 0.3s;
+        }
+        .why-item:last-child { border-bottom: none; }
+        .why-item:hover { padding-left: 8px; }
+        .why-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(245, 184, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--yellow);
+        }
+        .why-item h4 {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 19px;
+            color: var(--bg-paper);
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+        .why-item p {
+            font-size: 15px;
+            color: #a3a3a3;
+            line-height: 1.65;
+            margin: 0;
+            max-width: 100%;
+        }
+        .why-item p strong { color: var(--bg-paper); font-weight: 600; }
+
+        .why-conclusion {
+            margin-top: 48px;
+            padding: 32px;
+            background: rgba(245, 184, 0, 0.08);
+            border-radius: 16px;
+            border-left: 4px solid var(--yellow);
+            position: relative;
+            z-index: 2;
+        }
+        .why-conclusion p {
+            font-family: var(--font-editorial);
+            font-style: italic;
+            font-size: clamp(19px, 2vw, 24px);
+            line-height: 1.4;
+            color: var(--bg-paper);
+            margin: 0;
+            max-width: 100%;
+        }
+        .why-conclusion p strong { color: var(--yellow); font-style: normal; font-weight: 700; }
+
+        /* ========================================= */
+        /* 04 · PRECIO */
+        /* ========================================= */
+        .price-section {
+            background: var(--bg-white);
+        }
+
+        .price-hero {
+            background: var(--black);
+            border-radius: 24px;
+            padding: 56px 48px;
+            margin: 48px 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(245, 184, 0, 0.2);
+        }
+        .price-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(245, 184, 0, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+        .price-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        .price-total {
+            font-family: var(--font-sans);
+            font-weight: 900;
+            font-size: clamp(48px, 8vw, 96px);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            color: var(--bg-paper);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .price-total span {
+            font-family: var(--font-magazine);
+            font-style: italic;
+            font-weight: 300;
+            font-size: 0.5em;
+            color: var(--muted-light);
+            letter-spacing: -0.02em;
+        }
+        .price-sub {
+            font-size: 16px;
+            color: var(--muted-light);
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 2;
+        }
+        .price-payment {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        @media (min-width: 600px) {
+            .price-payment { flex-direction: row; gap: 32px; }
+        }
+        .price-payment-item {
+            flex: 1;
+        }
+        .price-payment-label {
+            font-size: 12px;
+            color: var(--muted-light);
+            margin-bottom: 4px;
+        }
+        .price-payment-value {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--bg-paper);
+            letter-spacing: -0.02em;
+        }
+
+        .monthly-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 36px;
+            margin-top: 32px;
+        }
+        .monthly-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .monthly-header h3 {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+        .monthly-price {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--amber);
+            letter-spacing: -0.02em;
+        }
+        .monthly-price span {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+        .monthly-table {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .monthly-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            align-items: baseline;
+        }
+        .monthly-row:last-child { border-bottom: none; }
+        .monthly-row:nth-child(even) { background: var(--bg-paper); }
+        .monthly-item-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.4;
+        }
+        .monthly-item-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+        .monthly-item-price {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+        .monthly-rules {
+            margin-top: 24px;
+            padding: 20px 24px;
+            background: var(--bg-paper);
+            border-radius: 12px;
+            border-left: 3px solid var(--amber);
+        }
+        .monthly-rules p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--ink-soft);
+            margin: 0 0 8px;
+            max-width: 100%;
+        }
+        .monthly-rules p:last-child { margin-bottom: 0; }
+        .monthly-rules p strong { color: var(--ink); font-weight: 700; }
+
+        /* ========================================= */
+        /* 05 · PLAZO */
+        /* ========================================= */
+        .timeline-block {
+            background: var(--black);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .timeline-block::before {
+            content: '';
+            position: absolute;
+            bottom: -20%; left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245, 184, 0, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+        .timeline-block h2.section-title { color: var(--bg-paper); }
+        .timeline-block h2.section-title em { color: var(--yellow); }
+        .timeline-block .section-label { color: var(--yellow); }
+        .timeline-block .section-label::before { background: var(--yellow); }
+        .timeline-block .lead { color: #c5c9d4; }
+
+        .deadline-table {
+            margin-top: 48px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(245, 184, 0, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+        .deadline-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            padding: 20px 28px;
+            border-bottom: 1px solid rgba(245, 184, 0, 0.1);
+            align-items: center;
+        }
+        .deadline-row:last-child { border-bottom: none; }
+        .deadline-row.head {
+            background: rgba(245, 184, 0, 0.08);
+        }
+        .deadline-label {
+            font-size: 15px;
+            color: var(--bg-paper);
+            line-height: 1.5;
+        }
+        .deadline-row.head .deadline-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--yellow);
+        }
+        .deadline-value {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--yellow);
+            white-space: nowrap;
+        }
+        .deadline-row.head .deadline-value {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        .deadline-total {
+            background: var(--yellow);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        .deadline-total-label {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--black);
+            letter-spacing: -0.01em;
+        }
+        .deadline-total-value {
+            font-family: var(--font-sans);
+            font-weight: 900;
+            font-size: clamp(28px, 4vw, 40px);
+            color: var(--black);
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        /* ========================================= */
+        /* 06 · TÉCNICO */
+        /* ========================================= */
+        .tech-section {
+            background: var(--bg-white);
+        }
+
+        .tech-intro {
+            font-family: var(--font-editorial);
+            font-style: italic;
+            font-size: 18px;
+            color: var(--muted);
+            margin-bottom: 32px;
+            max-width: 100%;
+        }
+
+        .tech-table {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin: 32px 0;
+        }
+        .tech-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+        .tech-row:last-child { border-bottom: none; }
+        .tech-row:hover { background: var(--bg-deep); }
+        @media (min-width: 700px) {
+            .tech-row { grid-template-columns: 1fr 1.5fr; }
+        }
+        .tech-cell {
+            padding: 20px 28px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .tech-cell:first-child {
+            font-weight: 700;
+            color: var(--ink);
+            background: var(--bg);
+        }
+        @media (min-width: 700px) {
+            .tech-cell:first-child { border-right: 1px solid var(--border); }
+        }
+        .tech-cell:last-child {
+            color: var(--ink-soft);
+        }
+
+        .risk-box {
+            margin-top: 32px;
+            padding: 28px 32px;
+            background: #fef3e2;
+            border: 1px solid #f5d9a8;
+            border-radius: 16px;
+        }
+        .risk-box h4 {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--amber);
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+        .risk-box p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--ink-soft);
+            margin: 0 0 12px;
+            max-width: 100%;
+        }
+        .risk-box p:last-child { margin-bottom: 0; }
+        .risk-box p strong { color: var(--ink); font-weight: 700; }
+
+        /* ========================================= */
+        /* 07 · CÓMO EMPEZAMOS */
+        /* ========================================= */
+        .start-section {
+            background: var(--bg-paper);
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 48px;
+            position: relative;
+        }
+        .step {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--ink);
+            color: var(--bg-paper);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            flex-shrink: 0;
+        }
+        .step:last-child .step-num {
+            background: var(--amber);
+        }
+        .step-content h4 {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--ink);
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+        .step-content p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--ink-soft);
+            margin: 0;
+            max-width: 100%;
+        }
+        .step-content p strong { color: var(--ink); font-weight: 700; }
+
+        .requirements {
+            margin-top: 48px;
+            padding: 32px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .requirements h4 {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--ink);
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+        .requirements ul {
+            list-style: none;
+            padding: 0;
+        }
+        .requirements li {
+            font-size: 15px;
+            color: var(--ink-soft);
+            padding: 8px 0 8px 24px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .requirements li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        /* ========================================= */
+        /* CTA FINAL */
+        /* ========================================= */
+        .cta-final {
+            padding: 140px 0;
+            text-align: center;
+            position: relative;
+            background: var(--black);
+        }
+        .cta-final::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(245, 184, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245, 184, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+        .cta-final .container { position: relative; z-index: 2; }
+        .cta-final h2 {
+            font-family: var(--font-magazine);
+            font-weight: 300;
+            font-style: italic;
+            font-size: clamp(48px, 8vw, 96px);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            color: var(--bg-paper);
+            margin-bottom: 32px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-final h2 em { color: var(--yellow); }
+        .cta-final p {
+            font-size: 19px;
+            color: var(--muted-light);
+            max-width: 560px;
+            margin: 0 auto 48px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--black);
+            padding: 20px 40px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover { background: var(--bg-paper); transform: translateY(-3px); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--bg-paper);
+            padding: 20px 40px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(245, 184, 0, 0.4);
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover { background: rgba(245, 184, 0, 0.1); border-color: var(--yellow); }
+
+        /* FOOTER */
+        footer {
+            background: var(--black);
+            color: var(--muted-light);
+            padding: 60px 6% 40px;
+            text-align: center;
+            border-top: 1px solid rgba(245, 184, 0, 0.15);
+        }
+        footer .footer-logo {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--bg-paper);
+            letter-spacing: -0.04em;
+            margin-bottom: 12px;
+        }
+        footer p {
+            font-family: var(--font-magazine);
+            font-style: italic;
+            font-size: 14px;
+            color: var(--muted-light);
+            margin: 0 auto;
+        }
+
+        @media (max-width: 600px) {
+            section { padding: 80px 0; }
+            .why-section, .timeline-block, .cta-final { padding: 80px 0; }
+            .cover-white { padding-top: 100px; }
+            .cover-bottom-bar { flex-direction: column; gap: 24px; align-items: flex-start; }
+            .price-hero { padding: 40px 28px; }
+            .monthly-card { padding: 32px 24px; }
+            .problem-conclusion { padding: 24px; }
+            .why-conclusion { padding: 24px; }
+            .step { grid-template-columns: 1fr; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress"></div>
+
+    <header id="main-header">
+        <a href="#" class="logo">HelloTec<span style="color: var(--amber);">.</span></a>
+        <div class="header-meta">Propuesta Web · MotorLand</div>
+    </header>
+
+    <!-- PORTADA BLANCA ELEGANTE CON FIGURAS -->
+    <section class="cover-white">
+        <div class="cover-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+            <div class="shape shape-6"></div>
+            <div class="shape shape-7"></div>
+            <div class="shape shape-8"></div>
+        </div>
+
+        <div class="container">
+            <div class="cover-center">
+                <div class="cover-kicker">Propuesta Web · MotorLand</div>
+                <h1>
+                    Una sucursal digital.<br>
+                    Un flujo natural de<br>
+                    <em>clientes nuevos.</em>
+                </h1>
+                <p class="cover-sub">
+                    Una única inversión que trabaja por años. Un sitio que atrae, convierte y vende mientras MotorLand se enfoca en lo que mejor sabe hacer: vender autos.
+                </p>
+            </div>
+
+            <div class="cover-bottom-bar">
+                <div class="cover-client">
+                    <div class="cover-client-label">Preparado para</div>
+                    <div class="cover-client-name">MotorLand</div>
+                </div>
+                <div class="cover-year">Noviembre 2026</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01 · PROBLEMA -->
+    <section>
+        <div class="container">
+            <div class="section-label reveal">01 · El problema</div>
+            <h2 class="section-title reveal reveal-d1">
+                MotorLand vende autos.<br>
+                <em>Pero su sitio web no vende nada.</em>
+            </h2>
+            <p class="lead reveal reveal-d2">
+                Hoy el sitio funciona como un folleto: bonito, pero que no capta clientes ni se administra con agilidad.
+            </p>
+
+            <div class="problem-grid">
+                <div class="problem-card reveal reveal-d1">
+                    <div class="problem-icon">
+                        <i data-lucide="message-circle-off" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <h4>El botón de WhatsApp no funciona bien</h4>
+                    <p>La gente toca "conversar" en la ficha del auto y el mensaje no llega. <strong>Se pierden clientes en el último clic.</strong></p>
+                </div>
+                <div class="problem-card reveal reveal-d2">
+                    <div class="problem-icon">
+                        <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <h4>Cargar un auto es un trámite</h4>
+                    <p>Cambiar un precio, subir fotos o marcar un vehículo como vendido requiere tiempo que nadie tiene. <strong>El catálogo no se administra con agilidad.</strong></p>
+                </div>
+                <div class="problem-card reveal reveal-d1">
+                    <div class="problem-icon">
+                        <i data-lucide="search" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <h4>Google no los encuentra</h4>
+                    <p>Cuando alguien busca "auto usado en Paraguay", aparecen PyAutos, Clasipar e Infomotors. <strong>MotorLand no.</strong></p>
+                </div>
+                <div class="problem-card reveal reveal-d2">
+                    <div class="problem-icon">
+                        <i data-lucide="gauge" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <h4>El sitio es lento</h4>
+                    <p>Cada segundo de carga es un cliente que se va a la competencia. <strong>Y el comprador paraguayo investiga online antes de visitar.</strong></p>
+                </div>
+            </div>
+
+            <div class="problem-conclusion reveal">
+                <p>
+                    MotorLand tiene un folleto digital, no una sucursal digital. Y cada día que pasa, <strong>pierde clientes que ya estaban buscando comprar.</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 · OFERTA -->
+    <section class="offer-section">
+        <div class="container">
+            <div class="section-label reveal">02 · La oferta</div>
+            <h2 class="section-title reveal reveal-d1">
+                Reemplazamos el folleto<br>
+                por una <em>sucursal digital que sí vende.</em>
+            </h2>
+
+            <!-- BLOQUE DE VENTA FUERTE -->
+            <div class="sales-pitch reveal reveal-d2">
+                <div class="sales-pitch-inner">
+                    <div class="sales-pitch-kicker">Lo que está en juego</div>
+                    <h3>
+                        Una sucursal digital. Un medio de atracción potentísimo de <em>clientes nuevos.</em> Un flujo natural de clientes diarios, con <strong>una única inversión que sirve por años y años.</strong> Y rentabilidad, sí o sí.
+                    </h3>
+                    <p>
+                        Mientras MotorLand duerme, el sitio trabaja. Mientras el equipo atiende el salón, el sitio capta. Mientras la competencia sigue esperando que el cliente los llame, MotorLand ya lo tiene identificado, calificado y listo para la prueba de manejo.
+                    </p>
+                    <p>
+                        No es un gasto. Es un <strong>activo que se paga solo</strong> con la primera venta que entra por el sitio, y sigue generando ganancia todos los meses siguientes.
+                    </p>
+                    <div class="sales-pitch-pillars">
+                        <div class="sales-pillar">
+                            <div class="sales-pillar-icon">
+                                <i data-lucide="trending-up" style="width: 16px; height: 16px;"></i>
+                            </div>
+                            <div class="sales-pillar-text">
+                                <strong>Clientes todos los días</strong>
+                                Flujo natural que no depende de publicidad pagada.
+                            </div>
+                        </div>
+                        <div class="sales-pillar">
+                            <div class="sales-pillar-icon">
+                                <i data-lucide="calendar-check" style="width: 16px; height: 16px;"></i>
+                            </div>
+                            <div class="sales-pillar-text">
+                                <strong>Sirve por años</strong>
+                                Una inversión, no una suscripción que se renueva.
+                            </div>
+                        </div>
+                        <div class="sales-pillar">
+                            <div class="sales-pillar-icon">
+                                <i data-lucide="coins" style="width: 16px; height: 16px;"></i>
+                            </div>
+                            <div class="sales-pillar-text">
+                                <strong>Rentabilidad segura</strong>
+                                Se paga con la primera venta. Después, todo es ganancia.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="lead reveal reveal-d2">
+                Un sitio web con catálogo propio, panel de carga simple y botón de WhatsApp que funciona. Rápido, encontrable en Google y administrable por cualquier persona de MotorLand sin conocimientos técnicos.
+            </p>
+
+            <h3 class="subsection reveal">Qué incluye</h3>
+            <div class="offer-table reveal">
+                <div class="offer-row">
+                    <div class="offer-num">01</div>
+                    <div class="offer-content">
+                        <h4>Home con buscador</h4>
+                        <p>Accesos rápidos: catálogo, ofertas, tasación, 0km.</p>
+                    </div>
+                </div>
+                <div class="offer-row">
+                    <div class="offer-num">02</div>
+                    <div class="offer-content">
+                        <h4>Catálogo con filtros</h4>
+                        <p>Filtrar por marca, año, precio y tipo. El cliente encuentra lo que busca.</p>
+                    </div>
+                </div>
+                <div class="offer-row">
+                    <div class="offer-num">03</div>
+                    <div class="offer-content">
+                        <h4>Ficha de cada auto</h4>
+                        <p>Galería, datos técnicos, etiquetas (oferta, financiación, acepta retoma) y <strong>botón de WhatsApp con el auto ya escrito en el mensaje</strong>.</p>
+                    </div>
+                </div>
+                <div class="offer-row">
+                    <div class="offer-num">04</div>
+                    <div class="offer-content">
+                        <h4>Vista previa al compartir</h4>
+                        <p>Cuando alguien pega el link del auto en WhatsApp, se ve foto, modelo y precio.</p>
+                    </div>
+                </div>
+                <div class="offer-row">
+                    <div class="offer-num">05</div>
+                    <div class="offer-content">
+                        <h4>Bloques de confianza</h4>
+                        <p>Trayectoria, financiación, retoma y stock real.</p>
+                    </div>
+                </div>
+                <div class="offer-row">
+                    <div class="offer-num">06</div>
+                    <div class="offer-content">
+                        <h4>Panel de administración</h4>
+                        <p>Cargar auto, ordenar fotos, cambiar precio, destacar en ofertas, marcar disponible/reservado/vendido. <strong>Como usar Instagram.</strong></p>
+                    </div>
+                </div>
+                <div class="offer-row">
+                    <div class="offer-num">07</div>
+                    <div class="offer-content">
+                        <h4>Puesta en marcha completa</h4>
+                        <p>Dominio, SSL, backups, carga inicial, capacitación y video de uso.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="out-of-scope reveal">
+                <h4>Qué NO incluye (se presupuesta aparte)</h4>
+                <ul>
+                    <li>Simulador de cuotas o financiación.</li>
+                    <li>Fotos y textos (los provee MotorLand).</li>
+                    <li>Rediseños después de aprobada la maqueta.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 · POR QUÉ NOSOTROS -->
+    <section class="why-section on-dark-section">
+        <div class="container">
+            <div class="section-label reveal">03 · Por qué nosotros</div>
+            <h2 class="reveal reveal-d1">
+                No es un sitio web genérico.<br>
+                <em>Es un sistema que ya funciona.</em>
+            </h2>
+            <p class="reveal reveal-d2">
+                MotorLand no contrata un sitio web. Contrata un sistema que ya resolvió el problema en otra empresa paraguaya del mismo rubro.
+            </p>
+
+            <div class="why-list">
+                <div class="why-item reveal reveal-d1">
+                    <div class="why-icon">
+                        <i data-lucide="recycle" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div>
+                        <h4>Reusamos tecnología probada</h4>
+                        <p>El panel de carga ya funciona en Gandys (el mayor vendedor de vehículos de Paraguay). <strong>No empezamos de cero: adaptamos lo que ya funciona.</strong></p>
+                    </div>
+                </div>
+                <div class="why-item reveal reveal-d2">
+                    <div class="why-icon">
+                        <i data-lucide="banknote" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div>
+                        <h4>Precio real, no de agencia</h4>
+                        <p>Una agencia cobra ₲ 25.000.000+ por esto. Nosotros cobramos ₲ 10.000.000 porque <strong>reusamos el panel</strong>. Eso es lo que lo hace viable.</p>
+                    </div>
+                </div>
+                <div class="why-item reveal reveal-d1">
+                    <div class="why-icon">
+                        <i data-lucide="zap" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div>
+                        <h4>Plazo real, no promesa</h4>
+                        <p><strong>3 semanas. No 3 meses.</strong> Con el panel ya construido, el grueso del trabajo es el sitio: unas 80 a 90 horas.</p>
+                    </div>
+                </div>
+                <div class="why-item reveal reveal-d2">
+                    <div class="why-icon">
+                        <i data-lucide="rocket" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div>
+                        <h4>Sitio estático en CDN global</h4>
+                        <p>Carga en 10–20 ms desde Asunción. La alternativa (Supabase) tarda 40–60 ms y cuesta US$ 25/mes. <strong>Nosotros: ~US$ 5/mes.</strong></p>
+                    </div>
+                </div>
+                <div class="why-item reveal reveal-d1">
+                    <div class="why-icon">
+                        <i data-lucide="shield-check" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div>
+                        <h4>Si se cae el panel, el sitio sigue andando</h4>
+                        <p>El cliente sigue viendo el catálogo aunque el panel esté caído. <strong>Con otras soluciones, si se cae el panel, se cae todo.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-conclusion reveal">
+                <p>
+                    MotorLand no contrata un sitio web. Contrata un sistema que <strong>ya resolvió el problema en otra empresa paraguaya del mismo rubro.</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 · PRECIO -->
+    <section class="price-section">
+        <div class="container">
+            <div class="section-label reveal">04 · Inversión</div>
+            <h2 class="section-title reveal reveal-d1">
+                Precio claro.<br>
+                <em>Sin sorpresas.</em>
+            </h2>
+
+            <div class="price-hero reveal reveal-d2">
+                <div class="price-label">Implementación · Pago único</div>
+                <div class="price-total">
+                    ₲ 10.000.000 <span>+ IVA</span>
+                </div>
+                <div class="price-sub">Aproximadamente US$ 1.550 al dólar de referencia ₲ 6.450.</div>
+                <div class="price-payment">
+                    <div class="price-payment-item">
+                        <div class="price-payment-label">Al firmar</div>
+                        <div class="price-payment-value">₲ 5.000.000</div>
+                    </div>
+                    <div class="price-payment-item">
+                        <div class="price-payment-label">Al salir al aire</div>
+                        <div class="price-payment-value">₲ 5.000.000</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="monthly-card reveal reveal-d3">
+                <div class="monthly-header">
+                    <h3>Servicio mensual</h3>
+                    <div class="monthly-price">₲ 500.000 <span>+ IVA / mes</span></div>
+                </div>
+                <div class="monthly-table">
+                    <div class="monthly-row">
+                        <div>
+                            <div class="monthly-item-label">Infraestructura</div>
+                            <div class="monthly-item-desc">Hosting, CDN, SSL, backups, monitoreo. Parches y caídas.</div>
+                        </div>
+                        <div class="monthly-item-price">₲ 250.000</div>
+                    </div>
+                    <div class="monthly-row">
+                        <div>
+                            <div class="monthly-item-label">Soporte</div>
+                            <div class="monthly-item-desc">Atención al cliente: dudas del panel y pedidos.</div>
+                        </div>
+                        <div class="monthly-item-price">₲ 150.000</div>
+                    </div>
+                    <div class="monthly-row">
+                        <div>
+                            <div class="monthly-item-label">Colchón de servidor</div>
+                            <div class="monthly-item-desc">Reserva para lo que el plan gratis no cubra (fotos &gt;10 GB, Cloudflare pago).</div>
+                        </div>
+                        <div class="monthly-item-price">₲ 100.000</div>
+                    </div>
+                </div>
+                <div class="monthly-rules">
+                    <p><strong>Reglas claras:</strong> la hora adicional se cobra ₲ 180.000 y la cobra quien la trabaje. La hora incluida del mes <strong>no se acumula</strong>.</p>
+                    <p>Si el colchón no alcanza, se muestra el uso real y el mensual sube a un escalón mayor, <strong>con conformidad de MotorLand y 30 días de aviso</strong>. También se ajusta si suben los precios de Cloudflare o Hetzner.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 · PLAZO -->
+    <section class="timeline-block on-dark-section">
+        <div class="container">
+            <div class="section-label reveal">05 · Plazo</div>
+            <h2 class="section-title reveal reveal-d1">
+                Tres semanas.<br>
+                <em>No tres meses.</em>
+            </h2>
+            <p class="lead reveal reveal-d2">
+                12 a 15 días hábiles desde la aprobación de la maqueta base. Con el panel de Gandys reusado, el grueso del trabajo es el sitio.
+            </p>
+
+            <div class="deadline-table reveal reveal-d3">
+                <div class="deadline-row head">
+                    <div class="deadline-label">Bloque</div>
+                    <div class="deadline-value">Días</div>
+                </div>
+                <div class="deadline-row">
+                    <div class="deadline-label">Maquetas en HTML (390 y 1280) + una ronda de ajustes</div>
+                    <div class="deadline-value">2 – 3</div>
+                </div>
+                <div class="deadline-row">
+                    <div class="deadline-label">Sitio: home, catálogo, ficha, ofertas, bloques de confianza, WhatsApp, vista previa, SEO</div>
+                    <div class="deadline-value">5 – 6</div>
+                </div>
+                <div class="deadline-row">
+                    <div class="deadline-label">Panel: ficha del vehículo, fotos ordenables, estados, destacados</div>
+                    <div class="deadline-value">3 – 4</div>
+                </div>
+                <div class="deadline-row">
+                    <div class="deadline-label">Puesta en marcha: DNS, Cloudflare, backups, carga inicial, capacitación, video</div>
+                    <div class="deadline-value">2</div>
+                </div>
+            </div>
+
+            <div class="deadline-total reveal">
+                <div class="deadline-total-label">Total</div>
+                <div class="deadline-total-value">12 – 15 días hábiles</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 · TÉCNICO -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-label reveal">06 · Puntos técnicos</div>
+            <h2 class="section-title reveal reveal-d1">
+                Lo que hace que<br>
+                <em>esto funcione.</em>
+            </h2>
+            <p class="tech-intro reveal reveal-d2">
+                No hace falta saber esto para decidir. Pero conviene saberlo.
+            </p>
+
+            <div class="tech-table reveal">
+                <div class="tech-row">
+                    <div class="tech-cell">Sitio estático en Cloudflare Pages</div>
+                    <div class="tech-cell">Carga en 10–20 ms desde Asunción. El cliente no espera.</div>
+                </div>
+                <div class="tech-row">
+                    <div class="tech-cell">Fotos en Cloudflare R2</div>
+                    <div class="tech-cell">Gratis hasta 10 GB. Sin costo extra para MotorLand.</div>
+                </div>
+                <div class="tech-row">
+                    <div class="tech-cell">Panel adaptado de Gandys</div>
+                    <div class="tech-cell">Ya funciona. No hay que inventarlo. Reduce costo y plazo.</div>
+                </div>
+                <div class="tech-row">
+                    <div class="tech-cell">Dominio queda intacto</div>
+                    <div class="tech-cell">El sitio se publica en una red global. El dominio de MotorLand no cambia.</div>
+                </div>
+                <div class="tech-row">
+                    <div class="tech-cell">Si se cae el panel, el sitio sigue</div>
+                    <div class="tech-cell">El cliente sigue viendo el catálogo aunque el panel esté caído.</div>
+                </div>
+            </div>
+
+            <div class="risk-box reveal">
+                <h4>El único riesgo real (y cómo lo cubrimos)</h4>
+                <p>Cloudflare Pages tiene un límite de <strong>500 armados del sitio por mes</strong> en el plan gratis. Si cada "Publicar" del panel arma el sitio, un mes de mucha carga lo pasa.</p>
+                <p><strong>Solución:</strong> el panel junta los cambios y arma como mucho cada pocos minutos. Si igual no alcanza, el plan pago cuesta US$ 20/mes y sale del colchón de servidor.</p>
+                <p><strong>Peor caso de infraestructura:</strong> ~US$ 30/mes (~₲ 190.000). Cubierto por el colchón.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07 · CÓMO EMPEZAMOS -->
+    <section class="start-section">
+        <div class="container">
+            <div class="section-label reveal">07 · Cómo empezamos</div>
+            <h2 class="section-title reveal reveal-d1">
+                Línea de tiempo<br>
+                <em>clara.</em>
+            </h2>
+
+            <div class="steps">
+                <div class="step reveal reveal-d1">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h4>Hoy</h4>
+                        <p>MotorLand recibe esta propuesta.</p>
+                    </div>
+                </div>
+                <div class="step reveal reveal-d1">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h4>Reunión de feedback</h4>
+                        <p>Nos sentamos a escuchar qué les resuena, qué quieren cambiar y qué priorizan. <strong>Esta reunión define el alcance real.</strong></p>
+                    </div>
+                </div>
+                <div class="step reveal reveal-d2">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h4>Propuesta final ajustada</h4>
+                        <p>Con el feedback incorporado: alcance cerrado, componentes confirmados, costos definitivos.</p>
+                    </div>
+                </div>
+                <div class="step reveal reveal-d2">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h4>Firma del contrato</h4>
+                        <p>Condiciones, plazos y responsabilidades claras. <strong>Lo que se firma es lo que se conversó.</strong></p>
+                    </div>
+                </div>
+                <div class="step reveal reveal-d3">
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                        <h4>Aprobación de maqueta base</h4>
+                        <p>Arranca el plazo de 12–15 días hábiles.</p>
+                    </div>
+                </div>
+                <div class="step reveal reveal-d3">
+                    <div class="step-num">6</div>
+                    <div class="step-content">
+                        <h4>Kick-off y ejecución</h4>
+                        <p>Según el plan definido.</p>
+                    </div>
+                </div>
+                <div class="step reveal reveal-d3">
+                    <div class="step-num">7</div>
+                    <div class="step-content">
+                        <h4>Salida al aire</h4>
+                        <p>Sitio funcionando, panel operativo, equipo capacitado.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="requirements reveal">
+                <h4>Antes de firmar, necesitamos de MotorLand</h4>
+                <ul>
+                    <li>Confirmar cuántos autos tienen en stock y cuántas fotos por auto.</li>
+                    <li>Acceso al DNS del dominio para apuntarlo a Cloudflare.</li>
+                    <li>Confirmar el dato de "40 años de trayectoria" (si se va a usar en el sitio).</li>
+                    <li>Definir quién será el contacto directo para aprobaciones.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+        <div class="container">
+            <h2 class="reveal">
+                ¿Arrancamos<br>
+                con un <em>"hola"?</em>
+            </h2>
+            <p class="reveal reveal-d1">
+                Si la propuesta cierra, agendemos la reunión de feedback esta semana. Si no, lo charlamos. El objetivo es que MotorLand llegue a la próxima temporada con una sucursal digital que venda.
+            </p>
+            <div class="cta-buttons reveal reveal-d2">
+                <a href="https://wa.me/595983646451?text=Hola%20HelloTec.%20Vi%20la%20propuesta%20web%20para%20MotorLand%20y%20quiero%20avanzar." target="_blank" rel="noopener" class="btn-primary">
+                    <i data-lucide="message-circle" style="width: 20px; height: 20px;"></i>
+                    Agendar reunión
+                </a>
+                <a href="#" class="btn-secondary">
+                    <i data-lucide="arrow-up" style="width: 20px; height: 20px;"></i>
+                    Volver al inicio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">HelloTec</div>
+        <p>Propuesta Web para MotorLand · Noviembre 2026 · Jorge Alejandro, CEO</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Barra de progreso
+        const progress = document.getElementById('progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = (scrollTop / docHeight * 100) + '%';
+        }, { passive: true });
+
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: "0px 0px -60px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Header dinámico
+        const header = document.getElementById('main-header');
+        const darkSections = document.querySelectorAll('.why-section, .timeline-block, .cta-final');
+
+        const headerObserver = new IntersectionObserver((entries) => {
+            let anyDark = false;
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.intersectionRatio > 0.1) {
+                    anyDark = true;
+                }
+            });
+            if (anyDark) {
+                header.classList.add('on-dark');
+            } else {
+                const stillDark = Array.from(darkSections).some(s => {
+                    const rect = s.getBoundingClientRect();
+                    return rect.top < window.innerHeight * 0.3 && rect.bottom > window.innerHeight * 0.3;
+                });
+                if (!stillDark) header.classList.remove('on-dark');
+            }
+        }, { threshold: [0, 0.1, 0.3, 0.5, 0.7, 1] });
+
+        darkSections.forEach(s => headerObserver.observe(s));
+
+        // Scroll top
+        document.querySelectorAll('a[href="#"]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
